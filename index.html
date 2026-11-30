@@ -485,7 +485,7 @@
       transform: translateX(23px);
     }
 
-    /* ==================== GAS SPECIFICI ==================== */
+    /* ==================== BADGE STATO & GAS SPECIFICI ==================== */
     .info-box {
       display: flex;
       align-items: flex-start;
@@ -533,6 +533,14 @@
       background: currentColor;
     }
 
+    .bimestre-month-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--blue-soft);
+      border: 1.5px dashed var(--blue-border);
+      border-radius: var(--radius-md);
+    }
+
     /* Box trasparente costo unitario al metro cubo */
     .unit-cost-box {
       background: var(--blue-soft);
@@ -570,6 +578,13 @@
       font-size: 0.96rem;
     }
 
+    .psv-media-formula {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin: 2px 0 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
     .psv-inline-edit {
       display: inline-flex;
       align-items: center;
@@ -604,31 +619,6 @@
       cursor: pointer;
       text-decoration: underline;
       padding: 2px 4px;
-    }
-
-    .gas-months-stack {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .month-second-wrap {
-      background: #F8FAFC;
-      border: 1.5px dashed var(--blue-border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-    }
-
-    .psv-avg-formula {
-      font-size: 0.76rem;
-      color: var(--blue-mid);
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--blue-border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      margin: 4px 0 8px;
-      line-height: 1.35;
-      font-variant-numeric: tabular-nums;
     }
 
     /* ==================== CARD RISULTATO PRINCIPALE (SCONTRINO DELL'ENERGIA) ==================== */
@@ -872,7 +862,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .promo-icon {
@@ -902,38 +892,25 @@
       color: var(--text-light);
     }
 
-    .promo-group {
-      margin-top: 14px;
-    }
-
-    .promo-group-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
     .promo-group-label {
-      font-size: 0.76rem;
+      font-size: 0.73rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
-    }
-
-    .promo-forever-pill {
-      display: inline-flex;
+      margin: 14px 0 8px;
+      display: flex;
       align-items: center;
-      gap: 4px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #FFFFFF;
-      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
-      padding: 3px 9px;
-      border-radius: 999px;
-      box-shadow: 0 1px 3px rgba(0, 51, 141, 0.25);
+      gap: 8px;
+    }
+    .promo-group-label.forever-label {
+      color: var(--blue);
+    }
+    .promo-group-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
     }
 
     .promo-grid-2 {
@@ -941,17 +918,17 @@
       grid-template-columns: 1fr;
       gap: 10px;
     }
-    @media (min-width: 560px) {
-      .promo-grid-2 { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 520px) {
+      .promo-grid-2 { grid-template-columns: 1fr 1fr; }
     }
 
     .promo-btn {
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      width: 100%;
-      padding: 14px;
+      padding: 13px 14px;
       border: 2px solid var(--border);
       border-radius: var(--radius-md);
       background: #FFFFFF;
@@ -970,19 +947,26 @@
       background: var(--emerald-bg);
       box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12);
     }
-
-    .promo-btn.promo-forever {
+    .promo-btn.forever-opt {
       border-color: var(--blue-border);
-      background: #F8FAFF;
+      background: #FAFCFF;
     }
-    .promo-btn.promo-forever:hover {
-      border-color: var(--blue);
+    .promo-btn.forever-opt:hover {
       background: var(--blue-soft);
     }
-    .promo-btn.promo-forever.active {
+    .promo-btn.forever-opt.active {
       border-color: var(--blue);
       background: var(--blue-soft);
       box-shadow: 0 0 0 3px rgba(0, 51, 141, 0.15);
+    }
+
+    .promo-btn-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .promo-btn-main {
@@ -990,14 +974,23 @@
       font-weight: 800;
       color: var(--text);
     }
-    .promo-btn.promo-forever .promo-btn-main {
-      color: var(--blue-dark);
-    }
 
     .promo-btn-sub {
-      font-size: 0.79rem;
-      color: var(--text-light);
+      font-size: 0.78rem;
+      color: var(--text-muted);
       margin-top: 3px;
+    }
+
+    .promo-pill-forever {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      background: var(--blue);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .promo-badge {
@@ -1011,15 +1004,9 @@
       border-radius: 6px;
     }
 
-    .promo-badge-forever {
-      display: inline-block;
-      margin-top: 8px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #FFFFFF;
-      background: var(--blue);
-      padding: 3px 9px;
-      border-radius: 6px;
+    .promo-btn.forever-opt .promo-badge {
+      color: var(--blue);
+      background: #DBEAFE;
     }
 
     .promo-summary {
@@ -1028,29 +1015,11 @@
       border: 1.5px solid var(--emerald-border);
       border-radius: var(--radius-md);
       padding: 16px;
-      transition: background-color 0.15s, border-color 0.15s;
     }
 
     .promo-summary.is-forever {
-      background: linear-gradient(135deg, #EEF3FC 0%, #F8FAFF 100%);
+      background: var(--blue-soft);
       border-color: var(--blue-border);
-      border-left: 5px solid var(--blue);
-    }
-
-    .promo-sum-badge-forever {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-bottom: 10px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #78350F;
-      background: #FEF3C7;
-      border: 1px solid #F59E0B;
-      padding: 4px 10px;
-      border-radius: 999px;
     }
 
     .promo-sum-hero {
@@ -1061,37 +1030,49 @@
       flex-wrap: wrap;
     }
 
-    .promo-sum-label {
-      font-size: 0.82rem;
+    .promo-sum-kicker {
+      font-size: 0.8rem;
       font-weight: 800;
       color: #065F46;
       text-transform: uppercase;
       letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
     }
-    .promo-summary.is-forever .promo-sum-label {
+    .promo-summary.is-forever .promo-sum-kicker {
       color: var(--blue);
     }
 
-    .promo-sum-formula {
-      font-size: 0.84rem;
+    .promo-formula-line {
+      font-size: 0.85rem;
       color: #047857;
       margin-top: 3px;
-      font-weight: 500;
+      font-weight: 600;
     }
-    .promo-summary.is-forever .promo-sum-formula {
+    .promo-summary.is-forever .promo-formula-line {
       color: var(--blue-mid);
     }
 
     .promo-annuo-big {
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       font-weight: 800;
       color: var(--emerald);
       font-variant-numeric: tabular-nums;
       line-height: 1.1;
-      white-space: nowrap;
+      text-align: right;
     }
     .promo-summary.is-forever .promo-annuo-big {
       color: var(--blue);
+    }
+    .promo-annuo-unit {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
     }
 
     .promo-sum-note {
@@ -1284,6 +1265,15 @@
       <!-- ==================== TAB 1: ENERGIA ELETTRICA ==================== -->
       <div id="panelLuce" role="tabpanel" aria-labelledby="tabBtnLuce" class="card-body">
 
+        <!-- Badge stato prezzo fisso TIM Luce (live da GitHub o integrato) -->
+        <div class="psv-status-bar">
+          <span id="luceStatusBadge" class="status-badge">
+            <span class="status-dot"></span>
+            <span id="luceStatusText">Prezzo TIM Luce: 0,199 €/kWh (integrato)</span>
+          </span>
+          <span id="luceValidBadge" class="field-hint hidden">Valido fino al --/--/----</span>
+        </div>
+
         <!-- 1. Consumo kWh -->
         <div class="field-group">
           <div class="field-header">
@@ -1432,7 +1422,7 @@
         <div class="info-box">
           <span aria-hidden="true" style="font-size: 1rem; line-height: 1.2;">ℹ️</span>
           <div>
-            Per il <strong>Gas Naturale TIM Energia (variabile PSV)</strong> il calcolo si effettua sulla <strong>media mensile PSV</strong> del mese di riferimento selezionato.
+            Per il <strong>Gas Naturale TIM Energia (variabile PSV)</strong> il calcolo si effettua sulla <strong>media mensile PSV</strong> del mese selezionato (o sulla <strong>media dei 2 mesi</strong> in caso di bolletta bimestrale).
           </div>
         </div>
 
@@ -1445,11 +1435,10 @@
           <span class="field-hint" id="hintQuotaFissaGas">Fissi: 7,42 € + 3,98 €/mese</span>
         </div>
 
-        <!-- 1. Mensilità bolletta Gas -->
+        <!-- 1. Mensilità bolletta Gas (in alto così apre subito il 2° mese se bimestrale) -->
         <div class="field-group">
           <div class="field-header">
             <span class="field-label">Mensilità bolletta</span>
-            <span id="hintGasBimestre" class="field-hint hidden">Media PSV su 2 mesi</span>
           </div>
           <div class="pill-grid-2" role="group" aria-label="Mensilità bolletta gas">
             <button type="button" id="gasMesi1" class="pill-btn active" onclick="setGasMesi(1)">1 Mese</button>
@@ -1457,28 +1446,27 @@
           </div>
         </div>
 
-        <!-- 2. Selettore Mese/i di riferimento (2026) -->
+        <!-- 2. Selettore Mese (e 2° Mese condizionale per bolletta bimestrale) -->
         <div class="field-group">
-          <div class="gas-months-stack">
-            <div>
-              <div class="field-header">
-                <label for="selectGasMese" id="labelGasMese1" class="field-label">Mese di riferimento (2026)</label>
-              </div>
-              <select id="selectGasMese" class="select-control" onchange="onGasMonthChange(this.value)">
-                <!-- Popolato da JS -->
-              </select>
-            </div>
+          <div class="field-header">
+            <label for="selectGasMese" id="labelGasMese1" class="field-label">Mese di riferimento (2026)</label>
+          </div>
+          <select id="selectGasMese" class="select-control" onchange="onGasMonthChange(this.value)">
+            <!-- Popolato da JS -->
+          </select>
 
-            <!-- Visibile SOLO quando è selezionato "2 Mesi (Bimestrale)" -->
-            <div id="gasMonth2Group" class="month-second-wrap hidden">
-              <div class="field-header">
-                <label for="selectGasMese2" class="field-label" style="color: var(--blue);">2° Mese di riferimento (2026)</label>
-                <span class="field-hint">Calcolo su media PSV</span>
-              </div>
-              <select id="selectGasMese2" class="select-control" onchange="onGasMonth2Change(this.value)">
-                <!-- Popolato da JS -->
-              </select>
+          <!-- Visibile SOLO quando è selezionato "2 Mesi" -->
+          <div id="gasSecondMonthBox" class="bimestre-month-box hidden">
+            <div class="field-header" style="margin-bottom: 6px;">
+              <label for="selectGasMese2" class="field-label" style="color: var(--blue);">2° Mese di riferimento (2026)</label>
+              <span class="field-hint">Media automatica PSV</span>
             </div>
+            <select id="selectGasMese2" class="select-control" onchange="onGasMonth2Change(this.value)">
+              <!-- Popolato da JS -->
+            </select>
+            <p class="helper-line">
+              Per la bolletta bimestrale viene applicata in automatico la media aritmetica tra i PSV dei due mesi selezionati.
+            </p>
           </div>
         </div>
 
@@ -1507,9 +1495,9 @@
 
           <div class="unit-row">
             <div>
-              <label for="inputGasPsv" id="gasPsvLabel" style="font-weight: 700;">PSV del mese (€/Smc)</label>
+              <label for="inputGasPsv" id="labelGasPsvUnit" style="font-weight: 700;">PSV del mese (€/Smc)</label>
               <button type="button" id="btnResetPsv" class="link-reset-psv hidden" onclick="resetPsvToMonth()">
-                ripristina mese
+                ripristina
               </button>
             </div>
             <div class="psv-inline-edit">
@@ -1525,7 +1513,7 @@
             </div>
           </div>
 
-          <div id="gasPsvAvgFormula" class="psv-avg-formula hidden"></div>
+          <div id="psvMediaFormula" class="psv-media-formula hidden"></div>
 
           <div class="unit-row">
             <span>+ Spread TIM Energia</span>
@@ -1641,76 +1629,76 @@
           <div class="promo-icon" aria-hidden="true">🎁</div>
           <div>
             <h2 class="promo-title">Ulteriori sconti su Linea Fissa TIM</h2>
-            <p class="promo-subtitle">Seleziona la promozione attiva per mostrare al cliente il risparmio extra sulla linea fissa</p>
+            <p class="promo-subtitle">Seleziona la promozione attiva sulla linea fissa (singola fornitura o Luce + Gas)</p>
           </div>
         </div>
 
         <div role="radiogroup" aria-label="Ulteriori sconti su Linea Fissa TIM">
-          <!-- Opzione 1: Nessuno -->
-          <button type="button" id="promoBtn-none" class="promo-btn active" role="radio" aria-checked="true" onclick="setPromoFissa('none')">
+          <!-- Opzione Nessuno -->
+          <button type="button" id="promoBtn_none" class="promo-btn active" onclick="setPromoFissa('none')">
             <span class="promo-btn-main">Nessuno</span>
-            <span class="promo-btn-sub">Nessuno sconto extra su linea fissa (0 €)</span>
+            <span class="promo-btn-sub">Nessuno sconto aggiuntivo sulla linea fissa (0 €)</span>
           </button>
 
           <!-- Gruppo 1: Sconti per 12 mesi -->
-          <div class="promo-group">
-            <div class="promo-group-header">
-              <span class="promo-group-label">Sconti per 12 mesi</span>
-            </div>
-            <div class="promo-grid-2">
-              <button type="button" id="promoBtn-2x12" class="promo-btn" role="radio" aria-checked="false" onclick="setPromoFissa('2x12')">
-                <span class="promo-btn-main">Promo 2 €/mese × 12 mesi</span>
-                <span class="promo-btn-sub">Solo Luce o Solo Gas</span>
-                <span class="promo-badge">Totale in 12 mesi: 24,00 €</span>
-              </button>
+          <div class="promo-group-label">Sconti per 12 mesi</div>
+          <div class="promo-grid-2">
+            <button type="button" id="promoBtn_2x12" class="promo-btn" onclick="setPromoFissa('2x12')">
+              <span class="promo-btn-main">2 €/mese × 12 mesi</span>
+              <span class="promo-btn-sub">Solo Luce o Solo Gas</span>
+              <span class="promo-badge">Totale 12 mesi: 24,00 €</span>
+            </button>
 
-              <button type="button" id="promoBtn-4x12" class="promo-btn" role="radio" aria-checked="false" onclick="setPromoFissa('4x12')">
-                <span class="promo-btn-main">Promo 4 €/mese × 12 mesi</span>
-                <span class="promo-btn-sub">Luce + Gas (2 € + 2 €/mese)</span>
-                <span class="promo-badge">Totale in 12 mesi: 48,00 €</span>
-              </button>
-            </div>
+            <button type="button" id="promoBtn_4x12" class="promo-btn" onclick="setPromoFissa('4x12')">
+              <span class="promo-btn-main">4 €/mese × 12 mesi</span>
+              <span class="promo-btn-sub">Luce + Gas (2 € + 2 €/mese)</span>
+              <span class="promo-badge">Totale 12 mesi: 48,00 €</span>
+            </button>
           </div>
 
           <!-- Gruppo 2: Sconti PER SEMPRE -->
-          <div class="promo-group">
-            <div class="promo-group-header">
-              <span class="promo-group-label">Sconti fissi</span>
-              <span class="promo-forever-pill">★ PER SEMPRE</span>
-            </div>
-            <div class="promo-grid-2">
-              <button type="button" id="promoBtn-5forever" class="promo-btn promo-forever" role="radio" aria-checked="false" onclick="setPromoFissa('5forever')">
-                <span class="promo-btn-main">Promo 5 €/mese per sempre</span>
-                <span class="promo-btn-sub">Solo Luce o Solo Gas</span>
-                <span class="promo-badge-forever">60,00 €/anno — PER SEMPRE</span>
-              </button>
+          <div class="promo-group-label forever-label">Sconti PER SEMPRE sulla linea fissa</div>
+          <div class="promo-grid-2">
+            <button type="button" id="promoBtn_5forever" class="promo-btn forever-opt" onclick="setPromoFissa('5forever')">
+              <div class="promo-btn-top">
+                <span class="promo-btn-main">5 €/mese per sempre</span>
+                <span class="promo-pill-forever">★ Per sempre</span>
+              </div>
+              <span class="promo-btn-sub">Solo Luce o Solo Gas</span>
+              <span class="promo-badge">Risparmio annuo: 60,00 €/anno</span>
+            </button>
 
-              <button type="button" id="promoBtn-7forever" class="promo-btn promo-forever" role="radio" aria-checked="false" onclick="setPromoFissa('7forever')">
-                <span class="promo-btn-main">Promo 7 €/mese per sempre</span>
-                <span class="promo-btn-sub">Luce + Gas (5 € + 2 €/mese)</span>
-                <span class="promo-badge-forever">84,00 €/anno — PER SEMPRE</span>
-              </button>
-            </div>
+            <button type="button" id="promoBtn_7forever" class="promo-btn forever-opt" onclick="setPromoFissa('7forever')">
+              <div class="promo-btn-top">
+                <span class="promo-btn-main">7 €/mese per sempre</span>
+                <span class="promo-pill-forever">★ Per sempre</span>
+              </div>
+              <span class="promo-btn-sub">Luce + Gas (5 € + 2 €/mese)</span>
+              <span class="promo-badge">Risparmio annuo: 84,00 €/anno</span>
+            </button>
           </div>
         </div>
 
-        <!-- Riepilogo dinamico risparmio extra sulla linea fissa -->
+        <!-- Riepilogo risparmio extra sulla linea fissa -->
         <div id="promoSummaryBox" class="promo-summary hidden">
-          <div id="promoForeverBadge" class="promo-sum-badge-forever hidden">★ VALIDO PER SEMPRE</div>
-
           <div class="promo-sum-hero">
             <div>
-              <div id="promoSummaryLabel" class="promo-sum-label">
-                Risparmio totale in 12 mesi sulla linea fissa TIM
+              <div id="promoKicker" class="promo-sum-kicker">
+                Risparmio totale sulla linea fissa TIM
               </div>
-              <div id="promoFormulaDesc" class="promo-sum-formula">
+              <div id="promoFormulaDesc" class="promo-formula-line">
                 2,00 €/mese × 12 mesi
               </div>
             </div>
-            <div id="promoAnnuoVal" class="promo-annuo-big">24,00 €</div>
+            <div class="promo-annuo-big">
+              <span id="promoAnnuoVal">24,00 €</span>
+              <span id="promoAnnuoUnit" class="promo-annuo-unit">in 12 mesi</span>
+            </div>
           </div>
 
-          <p id="promoSummaryNote" class="promo-sum-note"></p>
+          <p id="promoSummaryNote" class="promo-sum-note">
+            <strong>Nota per il cliente:</strong> questo sconto viene applicato direttamente sulla <strong>fattura della linea fissa TIM</strong>, in aggiunta agli sconti già inclusi nella bolletta energetica sopra calcolata.
+          </p>
         </div>
       </div>
     </section>
@@ -1738,12 +1726,14 @@
      * =========================================================================
      * BLOCCO DI CONFIGURAZIONE TARIFFE — AGGIORNA QUI LE TARIFFE SU GITHUB
      * =========================================================================
-     * Modifica i valori qui sotto direttamente da GitHub quando variano i listini.
+     * Sia il prezzo fisso TIM Luce sia lo storico PSV Gas vengono aggiornati in
+     * automatico da ./psv-data.json (se presente su GitHub). I valori qui sotto
+     * restano come fallback immediato se il file JSON non è raggiungibile.
      */
     const CONFIG = {
       // === PARAMETRI ENERGIA ELETTRICA ===
       LUCE: {
-        costoMateriaKwh: 0.199,       // Prezzo fisso materia energia (€/kWh) — aggiorna ogni 2 settimane
+        costoMateriaKwh: 0.199,       // Prezzo fisso TIM Energia Luce (€/kWh) — aggiornato in automatico da psv-data.json
         spesaReteOneriKwh: 0.047864,  // Costi fissi variabili rete e oneri (€/kWh)
         quotaFissaVenditaMese: 10.26, // Quota fissa spese vendita energia (€/mese)
         quotaPotenzaPerKw: 1.97,      // Quota potenza (€/kW/mese)
@@ -1807,41 +1797,60 @@
     };
 
     /**
-     * Catalogo promozioni extra su Linea Fissa TIM (12 mesi vs PER SEMPRE)
+     * Catalogo promozioni sconto su Linea Fissa TIM
      */
     const PROMO_FISSA_OPTIONS = {
-      'none': {
-        isForever: false
+      none: {
+        mese: 0,
+        annuo: 0,
+        forever: false
       },
       '2x12': {
-        isForever: false,
-        label: 'Risparmio totale in 12 mesi sulla linea fissa TIM',
-        formula: '2,00 €/mese × 12 mesi (singola fornitura: Luce o Gas)',
-        amountText: '24,00 €',
-        noteHtml: '<strong>Nota per il cliente:</strong> questo sconto viene applicato direttamente sulla <strong>fattura della linea fissa TIM per 12 mesi</strong>, in aggiunta agli sconti già inclusi nella bolletta energetica sopra calcolata.'
+        mese: 2,
+        annuo: 24,
+        forever: false,
+        kicker: 'Risparmio totale sulla linea fissa TIM (12 mesi)',
+        formula: '2,00 €/mese × 12 mesi (Solo Luce o Solo Gas)',
+        unit: 'in 12 mesi',
+        note: '<strong>Nota per il cliente:</strong> sconto di 2,00 €/mese per 12 mesi (totale 24,00 €) applicato direttamente sulla <strong>fattura della linea fissa TIM</strong>, in aggiunta agli sconti già inclusi nella bolletta energetica.'
       },
       '4x12': {
-        isForever: false,
-        label: 'Risparmio totale in 12 mesi sulla linea fissa TIM',
-        formula: '4,00 €/mese × 12 mesi (doppia fornitura Luce + Gas: 2 € + 2 €)',
-        amountText: '48,00 €',
-        noteHtml: '<strong>Nota per il cliente:</strong> questo sconto viene applicato direttamente sulla <strong>fattura della linea fissa TIM per 12 mesi</strong>, in aggiunta agli sconti già inclusi nella bolletta energetica sopra calcolata.'
+        mese: 4,
+        annuo: 48,
+        forever: false,
+        kicker: 'Risparmio totale sulla linea fissa TIM (12 mesi)',
+        formula: '4,00 €/mese × 12 mesi — Luce + Gas (2 € + 2 €/mese)',
+        unit: 'in 12 mesi',
+        note: '<strong>Nota per il cliente:</strong> sconto combinato Luce + Gas di 4,00 €/mese per 12 mesi (totale 48,00 €) applicato direttamente sulla <strong>fattura della linea fissa TIM</strong>, in aggiunta agli sconti già inclusi nelle bollette energetiche.'
       },
       '5forever': {
-        isForever: true,
-        label: 'Risparmio annuo PER SEMPRE sulla linea fissa TIM',
-        formula: '5,00 €/mese × 12 mesi — sconto fisso per sempre (solo Luce o solo Gas)',
-        amountText: '60,00 €/anno',
-        noteHtml: '<strong>Nota per il cliente:</strong> questo sconto non scade dopo 12 mesi ma resta attivo <strong>per sempre</strong> sulla fattura della linea fissa TIM finché restano attive le offerte, in aggiunta agli sconti già inclusi nella bolletta energetica sopra calcolata.'
+        mese: 5,
+        annuo: 60,
+        forever: true,
+        kicker: 'Risparmio annuo sulla linea fissa TIM',
+        formula: '5,00 €/mese PER SEMPRE (Solo Luce o Solo Gas)',
+        unit: 'ogni anno · per sempre',
+        note: '<strong>Nota per il cliente:</strong> sconto di <strong>5,00 €/mese PER SEMPRE</strong> (60,00 €/anno continuativi, non limitato a 12 mesi) applicato sulla <strong>fattura della linea fissa TIM</strong>, in aggiunta agli sconti già inclusi nella bolletta energetica.'
       },
       '7forever': {
-        isForever: true,
-        label: 'Risparmio annuo PER SEMPRE sulla linea fissa TIM',
-        formula: '7,00 €/mese × 12 mesi — sconto fisso per sempre (Luce + Gas: 5 € + 2 €)',
-        amountText: '84,00 €/anno',
-        noteHtml: '<strong>Nota per il cliente:</strong> questo sconto non scade dopo 12 mesi ma resta attivo <strong>per sempre</strong> sulla fattura della linea fissa TIM finché restano attive le offerte, in aggiunta agli sconti già inclusi nella bolletta energetica sopra calcolata.'
+        mese: 7,
+        annuo: 84,
+        forever: true,
+        kicker: 'Risparmio annuo sulla linea fissa TIM',
+        formula: '7,00 €/mese PER SEMPRE — Luce + Gas (5 € + 2 €/mese)',
+        unit: 'ogni anno · per sempre',
+        note: '<strong>Nota per il cliente:</strong> sconto combinato Luce + Gas di <strong>7,00 €/mese PER SEMPRE</strong> (5 € + 2 €/mese = 84,00 €/anno continuativi, non limitato a 12 mesi) applicato sulla <strong>fattura della linea fissa TIM</strong>, in aggiunta agli sconti già inclusi nelle bollette energetiche.'
       }
     };
+
+    function getPreviousMonthKey(meseKey) {
+      const keys = Object.keys(CONFIG.GAS.storicoPsv2026).sort().reverse();
+      const idx = keys.indexOf(meseKey);
+      if (idx >= 0 && idx + 1 < keys.length) {
+        return keys[idx + 1];
+      }
+      return keys[Math.max(0, keys.length - 1)] || meseKey;
+    }
 
     /**
      * Stato reattivo dell'applicazione
@@ -1861,7 +1870,7 @@
       },
       gas: {
         meseKey: CONFIG.GAS.meseDefault,
-        meseKey2: '2026-09',   // Secondo mese usato solo in modalità bimestrale (2 mesi)
+        meseKey2: getPreviousMonthKey(CONFIG.GAS.meseDefault),
         psv: CONFIG.GAS.storicoPsv2026[CONFIG.GAS.meseDefault].psv,
         psvCustom: false,
         smc: 0,
@@ -1870,41 +1879,6 @@
         fasciaIva: 'fino480'   // 'fino480' | 'oltre480'
       }
     };
-
-    /* ==================== HELPER MESI E MEDIA PSV GAS ==================== */
-    function getSortedGasMonthKeys() {
-      return Object.keys(CONFIG.GAS.storicoPsv2026).sort().reverse();
-    }
-
-    function getPreviousMonthKey(meseKey) {
-      const keys = getSortedGasMonthKeys();
-      const idx = keys.indexOf(meseKey);
-      if (idx === -1) return keys[1] || keys[0] || meseKey;
-      if (idx + 1 < keys.length) return keys[idx + 1];
-      return keys[idx - 1] || meseKey;
-    }
-
-    function getExpectedGasPsv() {
-      const storico = CONFIG.GAS.storicoPsv2026;
-      const p1 = storico[state.gas.meseKey]?.psv ?? 0;
-      if (state.gas.mensilita === 2) {
-        const p2 = storico[state.gas.meseKey2]?.psv ?? p1;
-        return (p1 + p2) / 2;
-      }
-      return p1;
-    }
-
-    function getGasPeriodLabel() {
-      const storico = CONFIG.GAS.storicoPsv2026;
-      const m1Key = state.gas.meseKey;
-      const label1 = storico[m1Key]?.label || m1Key;
-      if (state.gas.mensilita !== 2) return label1;
-
-      const m2Key = state.gas.meseKey2;
-      const label2 = storico[m2Key]?.label || m2Key;
-      if (m1Key === m2Key) return `${label1} (2 mesi)`;
-      return m1Key < m2Key ? `${label1} + ${label2}` : `${label2} + ${label1}`;
-    }
 
     /* ==================== FORMATTATORI ITALIANI ==================== */
     const fmtEur = new Intl.NumberFormat('it-IT', {
@@ -1917,6 +1891,11 @@
     const fmtNum = new Intl.NumberFormat('it-IT', {
       minimumFractionDigits: 0,
       maximumFractionDigits: 2
+    });
+
+    const fmtTariffaLuce = new Intl.NumberFormat('it-IT', {
+      minimumFractionDigits: 3,
+      maximumFractionDigits: 6
     });
 
     const fmtUnit4 = new Intl.NumberFormat('it-IT', {
@@ -1944,14 +1923,44 @@
     }
 
     /**
+     * Calcola il PSV base del mese singolo o la media aritmetica dei 2 mesi in modalità bimestrale
+     */
+    function getComputedGasPsvBase() {
+      const storico = CONFIG.GAS.storicoPsv2026;
+      const p1 = storico[state.gas.meseKey]?.psv ?? 0;
+      if (state.gas.mensilita === 2) {
+        const p2 = storico[state.gas.meseKey2]?.psv ?? p1;
+        return (p1 + p2) / 2;
+      }
+      return p1;
+    }
+
+    function getGasPeriodLabel() {
+      const storico = CONFIG.GAS.storicoPsv2026;
+      const m1 = storico[state.gas.meseKey]?.label || state.gas.meseKey;
+      if (state.gas.mensilita === 2) {
+        const m2 = storico[state.gas.meseKey2]?.label || state.gas.meseKey2;
+        if (state.gas.meseKey === state.gas.meseKey2) {
+          return `${m1} (bimestre)`;
+        }
+        return state.gas.meseKey2 < state.gas.meseKey ? `${m2} + ${m1}` : `${m1} + ${m2}`;
+      }
+      return m1;
+    }
+
+    /**
      * =========================================================================
-     * CARICAMENTO SILENZIOSO OPZIONALE DA ./psv-data.json (GitHub Pages / Actions)
-     * Se il file non è presente resta sulla tabella integrata senza errori.
+     * CARICAMENTO SILENZIOSO DA ./psv-data.json (GitHub Pages / Actions)
+     * Legge sia lo storico PSV Gas sia il prezzo fisso TIM Energia Luce.
+     * Se il file non è presente resta sui valori integrati senza errori.
      * =========================================================================
      */
     async function tryLoadLivePsvJson() {
       const badge = document.getElementById('psvStatusBadge');
       const text = document.getElementById('psvStatusText');
+      const luceBadge = document.getElementById('luceStatusBadge');
+      const luceText = document.getElementById('luceStatusText');
+      const luceValid = document.getElementById('luceValidBadge');
 
       try {
         const res = await fetch('./psv-data.json?t=' + Date.now(), { cache: 'no-store' });
@@ -1960,10 +1969,11 @@
         const data = await res.json();
         if (!data || typeof data !== 'object') return;
 
-        let updated = false;
+        let updatedGas = false;
+        let updatedLuce = false;
         const storico = CONFIG.GAS.storicoPsv2026;
 
-        // Supporta mappe mensili { months: { "2026-11": { label, psv } } } oppure { storico: ... }
+        // 1) Aggiornamento storico PSV Gas
         const mapSource = data.months || data.storico || data.psvStorico;
         if (mapSource && typeof mapSource === 'object') {
           Object.keys(mapSource).forEach(key => {
@@ -1973,18 +1983,17 @@
                 label: entry.label || (storico[key] ? storico[key].label : key),
                 psv: Number(entry.psv)
               };
-              updated = true;
+              updatedGas = true;
             } else if (Number.isFinite(Number(entry))) {
               storico[key] = {
                 label: storico[key] ? storico[key].label : key,
                 psv: Number(entry)
               };
-              updated = true;
+              updatedGas = true;
             }
           });
         }
 
-        // Supporta valore singolo { currentMonth, currentPsv } o { month, psv }
         const curMonth = data.currentMonth || data.month || Object.keys(storico).sort().reverse()[0];
         const curPsv = data.currentPsv !== undefined ? data.currentPsv : data.psv;
         if (curMonth && Number.isFinite(Number(curPsv))) {
@@ -1993,13 +2002,13 @@
             label: data.label || existingLabel,
             psv: Number(curPsv)
           };
-          updated = true;
+          updatedGas = true;
         }
 
-        if (updated) {
+        if (updatedGas) {
           populateGasMonthSelect();
-          if (!state.gas.psvCustom && storico[state.gas.meseKey]) {
-            state.gas.psv = getExpectedGasPsv();
+          if (!state.gas.psvCustom) {
+            state.gas.psv = getComputedGasPsvBase();
             document.getElementById('inputGasPsv').value = state.gas.psv.toFixed(6);
           }
 
@@ -2009,6 +2018,32 @@
           text.textContent = formattedDate
             ? `PSV live da GitHub (aggiornato al ${formattedDate})`
             : 'PSV live aggiornato da psv-data.json';
+        }
+
+        // 2) Aggiornamento automatico prezzo fisso TIM Energia Luce
+        if (data.luce && typeof data.luce === 'object' && Number.isFinite(Number(data.luce.costoMateriaKwh))) {
+          const liveLucePrice = Number(data.luce.costoMateriaKwh);
+          if (liveLucePrice >= 0.05 && liveLucePrice <= 1.0) {
+            CONFIG.LUCE.costoMateriaKwh = liveLucePrice;
+            const rawLuceDate = data.luce.updatedAt || data.updatedAt || '';
+            const fmtLuceDate = formatLiveDate(rawLuceDate);
+            const priceLabel = fmtTariffaLuce.format(liveLucePrice);
+
+            if (luceBadge && luceText) {
+              luceBadge.classList.add('live');
+              luceText.textContent = fmtLuceDate
+                ? `TIM Luce live: ${priceLabel} €/kWh (agg. al ${fmtLuceDate})`
+                : `TIM Luce live: ${priceLabel} €/kWh da GitHub`;
+            }
+            if (luceValid && data.luce.validUntil) {
+              luceValid.textContent = `Offerta valida fino al ${data.luce.validUntil}`;
+              luceValid.classList.remove('hidden');
+            }
+            updatedLuce = true;
+          }
+        }
+
+        if (updatedGas || updatedLuce) {
           render();
         }
       } catch (_err) {
@@ -2034,7 +2069,7 @@
       const { kwh, mensilita, kw, secondaCasa, canoneRai, canoneRaiDueMesi, iva } = state.luce;
       const L = CONFIG.LUCE;
 
-      // 1. Spesa energia + oneri variabili = (0,199 + 0,047864) × kWh
+      // 1. Spesa energia + oneri variabili = (costoMateriaKwh + 0,047864) × kWh
       const tariffaUnitariaKwh = L.costoMateriaKwh + L.spesaReteOneriKwh;
       const spesaEnergiaVariabile = kwh * tariffaUnitariaKwh;
 
@@ -2065,7 +2100,6 @@
           kwhTassabiliMese = kwhMese - 150;
           notaAccise = 'Esenti i primi 150 kWh/mese (1ª casa 3 kW)';
         } else if (kwhMese < 370) {
-          // Tra 220 e 370 kWh/mese l'esenzione scende di 1 kWh per ogni kWh oltre 220
           const esentiMese = 150 - (kwhMese - 220);
           kwhTassabiliMese = kwhMese - esentiMese;
           notaAccise = `Esenzione progressiva ADM (${fmtNum.format(esentiMese)} kWh/mese esenti)`;
@@ -2111,7 +2145,7 @@
         rows: [
           {
             label: 'Spesa energia + oneri variabili',
-            detail: `${fmtNum.format(kwh)} kWh × (${fmtNum.format(L.costoMateriaKwh)} + ${fmtUnit6.format(L.spesaReteOneriKwh)}) €/kWh`,
+            detail: `${fmtNum.format(kwh)} kWh × (${fmtTariffaLuce.format(L.costoMateriaKwh)} + ${fmtUnit6.format(L.spesaReteOneriKwh)}) €/kWh`,
             amount: spesaEnergiaVariabile
           },
           {
@@ -2208,7 +2242,6 @@
         const addOltre480 = (s3 + s4) * add.oltre120;
         addizionale = addFino480 + addOltre480;
       } else {
-        // Cliente già oltre i 480 Smc/anno: applica scaglioni 481-1560 (ampiezza 1080) e >1560
         const s3 = Math.min(smc, 1080);
         const s4 = Math.max(0, smc - 1080);
         accise = (s3 * acc.s3) + (s4 * acc.s4);
@@ -2217,9 +2250,7 @@
 
       const totaleAcciseAdd = accise + addizionale;
 
-      // 4. Calcolo IVA Gas:
-      //    - "Entro i primi 480 Smc/anno": IVA 10% sui consumi (+ relative accise fino a 480 Smc), IVA 22% su quote fisse (e su eventuali Smc oltre 480)
-      //    - "Oltre 480 Smc/anno": IVA 22% su tutto
+      // 4. Calcolo IVA Gas
       let iva10 = 0;
       let iva22 = 0;
       let dettaglioIva = '';
@@ -2235,7 +2266,6 @@
         iva22 = baseFissi22 * 0.22;
         dettaglioIva = `10% su consumi e accise (${fmtEur.format(iva10)}) + 22% su quote fisse (${fmtEur.format(iva22)})`;
       } else {
-        // Superamento dei 480 Smc nella singola bolletta: 10% sui primi 480 Smc, 22% su eccedenza e quote fisse
         const smcEccedenti = smc - soglia;
         const base10 = (soglia * prezzoTotaleSmc) + acciseFino480 + addFino480;
         const base22 = (smcEccedenti * prezzoTotaleSmc) + (accise - acciseFino480) + (addizionale - addFino480) + quotaFissaTotale;
@@ -2251,18 +2281,20 @@
       const totaleBolletta = quotaConsumiTotale + quotaFissaTotale + totaleImposte;
       const costoMedioSmc = smc > 0 ? (totaleBolletta / smc) : null;
 
-      const meseLabel = getGasPeriodLabel();
-      const isBimestre = mensilita === 2;
+      const periodoLabel = getGasPeriodLabel();
+      const psvChipLabel = mensilita === 2
+        ? `PSV medio ${fmtUnit4.format(psv)} €`
+        : `PSV ${fmtUnit4.format(psv)} €`;
 
       return {
         totale: totaleBolletta,
         avgLabel: 'Costo medio finito',
         avgText: costoMedioSmc !== null ? `${fmtUnit4.format(costoMedioSmc)} €/Smc` : '— €/Smc',
         title: `Totale stimato bolletta Gas (${mensilita === 1 ? '1 mese' : '2 mesi'})`,
-        breakdownTitle: `Scontrino dell'Energia TIM — Gas (${meseLabel})`,
+        breakdownTitle: `Scontrino dell'Energia TIM — Gas (${periodoLabel})`,
         chips: [
           `${fmtNum.format(smc)} Smc`,
-          `${isBimestre ? 'PSV medio' : 'PSV'} ${fmtUnit4.format(psv)} €`,
+          psvChipLabel,
           zona === 'centro-nord' ? 'Centro-Nord / E-R' : 'Sud Italia',
           fasciaIva === 'fino480' ? 'IVA 10% consumi / 22% fissi' : 'IVA 22% su tutto'
         ],
@@ -2274,7 +2306,7 @@
           },
           {
             label: '└ di cui spesa per la vendita di gas naturale',
-            detail: `${fmtUnit6.format(prezzoVenditaSmc)} €/Smc (${isBimestre ? 'PSV medio bimestre' : 'PSV'} + 0,095 € Spread TIM)`,
+            detail: `${fmtUnit6.format(prezzoVenditaSmc)} €/Smc (${mensilita === 2 ? 'PSV medio bimestre' : 'PSV'} + 0,095 € Spread TIM)`,
             amount: spesaVenditaConsumi,
             type: 'sub-item'
           },
@@ -2320,8 +2352,8 @@
           {
             label: 'TOTALE STIMATO BOLLETTA GAS',
             detail: costoMedioSmc !== null
-              ? `Mese rif.: ${meseLabel} • Costo medio finito: ${fmtUnit4.format(costoMedioSmc)} €/Smc`
-              : `Mese rif.: ${meseLabel} • ${mensilita} ${mensilita === 1 ? 'mese' : 'mesi'}`,
+              ? `Periodo rif.: ${periodoLabel} • Costo medio finito: ${fmtUnit4.format(costoMedioSmc)} €/Smc`
+              : `Periodo rif.: ${periodoLabel} • ${mensilita} ${mensilita === 1 ? 'mese' : 'mesi'}`,
             amount: totaleBolletta,
             type: 'grand-total'
           }
@@ -2445,46 +2477,40 @@
       document.getElementById('btnIva10').classList.toggle('active', state.luce.iva === 0.10);
       document.getElementById('btnIva22').classList.toggle('active', state.luce.iva === 0.22);
 
-      // Controlli Gas
+      // Controlli Gas (singolo mese o bimestre)
+      const isBimestreGas = state.gas.mensilita === 2;
       const qfVendMese = G.quotaFissaVenditaAnnua / 12;
-      const isGasBimestre = state.gas.mensilita === 2;
       document.getElementById('hintQuotaFissaGas').textContent =
         `Fissi: ${fmtEur.format(qfVendMese)} + ${fmtEur.format(G.quotaFissaReteMese)}/mese`;
       document.getElementById('unitSpreadVal').textContent = `${fmtUnit6.format(G.spreadSmc)} €/Smc`;
       document.getElementById('unitReteVal').textContent = `${fmtUnit6.format(G.reteOneriSmc)} €/Smc`;
 
-      // Etichette e visibilità 2° mese Gas (bimestrale)
-      document.getElementById('hintGasBimestre').classList.toggle('hidden', !isGasBimestre);
-      document.getElementById('labelGasMese1').textContent = isGasBimestre
+      document.getElementById('labelGasMese1').textContent = isBimestreGas
         ? '1° Mese di riferimento (2026)'
         : 'Mese di riferimento (2026)';
-      document.getElementById('gasMonth2Group').classList.toggle('hidden', !isGasBimestre);
+      document.getElementById('gasSecondMonthBox').classList.toggle('hidden', !isBimestreGas);
 
-      // Etichetta PSV, tasto ripristino e formula della media bimestrale
-      document.getElementById('gasPsvLabel').textContent = isGasBimestre
+      document.getElementById('labelGasPsvUnit').textContent = isBimestreGas
         ? 'PSV medio bimestre (€/Smc)'
         : 'PSV del mese (€/Smc)';
-      const btnResetPsv = document.getElementById('btnResetPsv');
-      btnResetPsv.textContent = isGasBimestre ? 'ripristina media' : 'ripristina mese';
-      btnResetPsv.classList.toggle('hidden', !state.gas.psvCustom);
+      document.getElementById('btnResetPsv').textContent = isBimestreGas
+        ? 'ripristina media'
+        : 'ripristina mese';
 
-      const avgBox = document.getElementById('gasPsvAvgFormula');
-      if (isGasBimestre) {
-        const m1 = G.storicoPsv2026[state.gas.meseKey];
-        const m2 = G.storicoPsv2026[state.gas.meseKey2];
-        const media = getExpectedGasPsv();
-        if (m1 && m2) {
-          avgBox.innerHTML = state.gas.psvCustom
-            ? `Media automatica (${m1.label}: ${fmtUnit6.format(m1.psv)} € + ${m2.label}: ${fmtUnit6.format(m2.psv)} €) / 2 = <strong>${fmtUnit6.format(media)} €/Smc</strong> &bull; <em>Valore personalizzato attivo</em>`
-            : `Media bimestre: (${m1.label}: <strong>${fmtUnit6.format(m1.psv)} €</strong> + ${m2.label}: <strong>${fmtUnit6.format(m2.psv)} €</strong>) ÷ 2 = <strong>${fmtUnit6.format(media)} €/Smc</strong>`;
-          avgBox.classList.remove('hidden');
-        } else {
-          avgBox.classList.add('hidden');
-        }
+      const formulaEl = document.getElementById('psvMediaFormula');
+      if (isBimestreGas) {
+        const p1 = G.storicoPsv2026[state.gas.meseKey]?.psv ?? 0;
+        const p2 = G.storicoPsv2026[state.gas.meseKey2]?.psv ?? p1;
+        const media = (p1 + p2) / 2;
+        formulaEl.textContent = state.gas.psvCustom
+          ? `Valore personalizzato (media automatica dei 2 mesi: ${fmtUnit6.format(media)} €/Smc)`
+          : `Media bimestre: (${fmtUnit6.format(p1)} + ${fmtUnit6.format(p2)}) ÷ 2 = ${fmtUnit6.format(media)} €/Smc`;
+        formulaEl.classList.remove('hidden');
       } else {
-        avgBox.classList.add('hidden');
+        formulaEl.classList.add('hidden');
       }
 
+      document.getElementById('btnResetPsv').classList.toggle('hidden', !state.gas.psvCustom);
       document.getElementById('gasMesi1').classList.toggle('active', state.gas.mensilita === 1);
       document.getElementById('gasMesi2').classList.toggle('active', state.gas.mensilita === 2);
       document.getElementById('btnZonaNord').classList.toggle('active', state.gas.zona === 'centro-nord');
@@ -2494,55 +2520,44 @@
     }
 
     function renderPromoFissa() {
-      const keys = Object.keys(PROMO_FISSA_OPTIONS);
-      const currentKey = PROMO_FISSA_OPTIONS[state.promoFissaKey] ? state.promoFissaKey : 'none';
-
-      keys.forEach(key => {
-        const btn = document.getElementById(`promoBtn-${key}`);
-        if (btn) {
-          const isActive = currentKey === key;
-          btn.classList.toggle('active', isActive);
-          btn.setAttribute('aria-checked', String(isActive));
-        }
+      Object.keys(PROMO_FISSA_OPTIONS).forEach(key => {
+        const btn = document.getElementById(`promoBtn_${key}`);
+        if (btn) btn.classList.toggle('active', state.promoFissaKey === key);
       });
 
       const box = document.getElementById('promoSummaryBox');
-      if (currentKey === 'none') {
+      const opt = PROMO_FISSA_OPTIONS[state.promoFissaKey];
+      if (!opt || state.promoFissaKey === 'none') {
         box.classList.add('hidden');
         return;
       }
 
-      const promo = PROMO_FISSA_OPTIONS[currentKey];
       box.classList.remove('hidden');
-      box.classList.toggle('is-forever', promo.isForever);
+      box.classList.toggle('is-forever', opt.forever);
 
-      document.getElementById('promoForeverBadge').classList.toggle('hidden', !promo.isForever);
-      document.getElementById('promoSummaryLabel').textContent = promo.label;
-      document.getElementById('promoFormulaDesc').textContent = promo.formula;
-      document.getElementById('promoAnnuoVal').textContent = promo.amountText;
-      document.getElementById('promoSummaryNote').innerHTML = promo.noteHtml;
+      document.getElementById('promoKicker').innerHTML = opt.forever
+        ? `${opt.kicker} <span class="promo-pill-forever">★ VALIDO PER SEMPRE</span>`
+        : opt.kicker;
+      document.getElementById('promoFormulaDesc').textContent = opt.formula;
+      document.getElementById('promoAnnuoVal').textContent = fmtEur.format(opt.annuo);
+      document.getElementById('promoAnnuoUnit').textContent = opt.unit;
+      document.getElementById('promoSummaryNote').innerHTML = opt.note;
     }
 
     function populateGasMonthSelect() {
-      const select1 = document.getElementById('selectGasMese');
-      const select2 = document.getElementById('selectGasMese2');
       const storico = CONFIG.GAS.storicoPsv2026;
-      const keys = getSortedGasMonthKeys();
+      const keys = Object.keys(storico).sort().reverse();
       const optionsHtml = keys.map(k => {
         const item = storico[k];
         return `<option value="${k}">${item.label} — PSV ${fmtUnit6.format(item.psv)} €/Smc</option>`;
       }).join('');
 
+      const select1 = document.getElementById('selectGasMese');
+      const select2 = document.getElementById('selectGasMese2');
       select1.innerHTML = optionsHtml;
-      select1.value = storico[state.gas.meseKey] ? state.gas.meseKey : keys[0];
-
-      if (select2) {
-        select2.innerHTML = optionsHtml;
-        if (!storico[state.gas.meseKey2]) {
-          state.gas.meseKey2 = getPreviousMonthKey(state.gas.meseKey);
-        }
-        select2.value = state.gas.meseKey2;
-      }
+      select2.innerHTML = optionsHtml;
+      select1.value = state.gas.meseKey;
+      select2.value = state.gas.meseKey2;
     }
 
     /* ==================== EVENT HANDLER ==================== */
@@ -2564,7 +2579,6 @@
 
     function toggleSecondaCasa() {
       state.luce.secondaCasa = !state.luce.secondaCasa;
-      // Quando attivato, disattiva automaticamente il Canone RAI (resta comunque riattivabile manualmente)
       if (state.luce.secondaCasa) {
         state.luce.canoneRai = false;
         state.luce.canoneRaiDueMesi = false;
@@ -2589,42 +2603,43 @@
     }
 
     function onGasMonthChange(meseKey) {
-      const item = CONFIG.GAS.storicoPsv2026[meseKey];
-      if (!item) return;
+      if (!CONFIG.GAS.storicoPsv2026[meseKey]) return;
       state.gas.meseKey = meseKey;
-      state.gas.psv = getExpectedGasPsv();
+      if (state.gas.mensilita === 2 && state.gas.meseKey2 === meseKey) {
+        state.gas.meseKey2 = getPreviousMonthKey(meseKey);
+        document.getElementById('selectGasMese2').value = state.gas.meseKey2;
+      }
+      state.gas.psv = getComputedGasPsvBase();
       state.gas.psvCustom = false;
       document.getElementById('inputGasPsv').value = state.gas.psv.toFixed(6);
       render();
     }
 
     function onGasMonth2Change(meseKey2) {
-      const item = CONFIG.GAS.storicoPsv2026[meseKey2];
-      if (!item) return;
+      if (!CONFIG.GAS.storicoPsv2026[meseKey2]) return;
       state.gas.meseKey2 = meseKey2;
-      state.gas.psv = getExpectedGasPsv();
-      state.gas.psvCustom = false;
-      document.getElementById('inputGasPsv').value = state.gas.psv.toFixed(6);
-      render();
-    }
-
-    function resetPsvToMonth() {
-      state.gas.psv = getExpectedGasPsv();
+      state.gas.psv = getComputedGasPsvBase();
       state.gas.psvCustom = false;
       document.getElementById('inputGasPsv').value = state.gas.psv.toFixed(6);
       render();
     }
 
     function setGasMesi(mesi) {
-      const prevMesi = state.gas.mensilita;
       state.gas.mensilita = mesi;
-      if (mesi === 2 && prevMesi !== 2) {
-        // Pre-seleziona in automatico il mese precedente rispetto al 1° mese
-        state.gas.meseKey2 = getPreviousMonthKey(state.gas.meseKey);
-        const sel2 = document.getElementById('selectGasMese2');
-        if (sel2) sel2.value = state.gas.meseKey2;
+      if (mesi === 2) {
+        if (!CONFIG.GAS.storicoPsv2026[state.gas.meseKey2] || state.gas.meseKey2 === state.gas.meseKey) {
+          state.gas.meseKey2 = getPreviousMonthKey(state.gas.meseKey);
+          document.getElementById('selectGasMese2').value = state.gas.meseKey2;
+        }
       }
-      state.gas.psv = getExpectedGasPsv();
+      state.gas.psv = getComputedGasPsvBase();
+      state.gas.psvCustom = false;
+      document.getElementById('inputGasPsv').value = state.gas.psv.toFixed(6);
+      render();
+    }
+
+    function resetPsvToMonth() {
+      state.gas.psv = getComputedGasPsvBase();
       state.gas.psvCustom = false;
       document.getElementById('inputGasPsv').value = state.gas.psv.toFixed(6);
       render();
@@ -2641,7 +2656,8 @@
     }
 
     function setPromoFissa(key) {
-      state.promoFissaKey = PROMO_FISSA_OPTIONS[key] ? key : 'none';
+      if (!PROMO_FISSA_OPTIONS[key]) return;
+      state.promoFissaKey = key;
       render();
     }
 
@@ -2726,12 +2742,9 @@
 
     /* ==================== INIZIALIZZAZIONE ==================== */
     document.addEventListener('DOMContentLoaded', () => {
-      // Imposta 2° mese di default (mese precedente a meseDefault) e popola entrambi i selettori PSV 2026
-      state.gas.meseKey2 = getPreviousMonthKey(state.gas.meseKey);
       populateGasMonthSelect();
       document.getElementById('inputGasPsv').value = state.gas.psv.toFixed(6);
 
-      // Calcolo istantaneo sugli input numerici
       document.getElementById('inputKwh').addEventListener('input', (e) => {
         state.luce.kwh = parseSafeFloat(e.target.value);
         render();
@@ -2745,15 +2758,12 @@
       document.getElementById('inputGasPsv').addEventListener('input', (e) => {
         const val = parseSafeFloat(e.target.value);
         state.gas.psv = val;
-        const base = getExpectedGasPsv();
+        const base = getComputedGasPsvBase();
         state.gas.psvCustom = Math.abs(val - base) > 0.000001;
         render();
       });
 
-      // Primo render immediato
       render();
-
-      // Tentativo silenzioso di caricare ./psv-data.json su GitHub Pages
       tryLoadLivePsvJson();
     });
   </script>
