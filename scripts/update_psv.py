@@ -6,10 +6,11 @@ from pathlib import Path
 
 DATA_FILE = Path("psv-data.json")
 
-# Powergas: mesi già chiusi con 6 decimali ufficiali (PCS 38,52 MJ/Smc)
-CLOSED_MONTHS_URL = "https://www.powergas.it/indici/psv/"
-# Luce-Gas.it: media mensile provvisoria del mese in corso aggiornata ogni giorno
-LIVE_MONTH_URL = "https://luce-gas.it/guida/mercato/andamento-prezzo/gas-metano"
+POWERGAS_URL = "https://www.powergas.it/indici/psv/"
+LUCEGAS_URL = "https://luce-gas.it/guida/mercato/andamento-prezzo/gas-metano"
+
+TIM_LUCE_URL = "https://www.tim.it/luce-gas"
+WATTENE_LUCE_URL = "https://wattene.it/offerta/luce/casa/fissa/monoraria/tim-energia-luce-special"
 
 MONTH_MAP = {
     "gennaio": "01",
@@ -43,7 +44,7 @@ MONTH_LABELS = {
 
 MONTH_REGEX = (
     r"\b(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|"
-    r"settembre|ottobre|novembre|dicembre)\s+(202[6-9])\b"
+    r"settembre|ottobre|novembre|dicembre)\s+(202[5-9])\b"
 )
 
 
@@ -70,10 +71,12 @@ def strip_html(html: str) -> str:
     return re.sub(r"\s+", " ", text)
 
 
+# ==================== PARSER GAS (PSV) ====================
+
 def parse_psv_entries(html: str) -> dict:
     found = {}
 
-    # 1) Cerca nelle righe di tabella <tr> (es. "Ottobre 2026 | 0,945436" o "PSV novembre 2026 | 0,955")
+    # 1) Cerca nelle righe di tabella <tr>
     for row in re.findall(r"<tr[^>]*>(.*?)</tr>", html, flags=re.S | re.I):
         clean_row = strip_html(row)
         m_date = re.search(MONTH_REGEX, clean_row, flags=re.I)
@@ -97,7 +100,7 @@ def parse_psv_entries(html: str) -> dict:
     if found:
         return found
 
-    # 2) Fallback su testo libero con unità esplicita "€/Smc"
+    # 2) Fallback testo libero
     clean_text = strip_html(html)
     pattern = re.compile(
         MONTH_REGEX + r".{0,80}?(\d[.,]\d{2,6})\s*€\s*/?\s*smc",
@@ -116,6 +119,74 @@ def parse_psv_entries(html: str) -> dict:
     return found
 
 
+# ==================== PARSER LUCE (TIM ENERGIA FISSO) ====================
+
+def fetch_tim_luce_price() -> dict | None:
+    # 1) Fonte primaria: pagina ufficiale TIM Energia
+    try:
+        html = fetch_html(TIM_LUCE_URL)
+        text = strip_html(html)
+
+        m_price = re.search(
+            r"(?:Componente\s+Luce|TIM\s+Energia\s+Luce|Prezzo\s+Monorario).{0,240}?(\d[.,]\d{2,6})\s*€\s*/?\s*kWh",
+            text,
+            flags=re.IGNORECASE,
+        )
+        if m_price:
+            val = round(float(m_price.group(1).replace(",", ".")), 6)
+            if 0.08 <= val <= 0.60:
+                valid_until = ""
+                m_valid = re.search(
+                    r"Condizioni\s+Economiche\s+Luce(?:\s+e\s+Gas)?\s+valide\s+fino(?:\s+al)?\s+(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})",
+                    text,
+                    flags=re.IGNORECASE,
+                )
+                if m_valid:
+                    valid_until = m_valid.group(1)
+
+                print(f"TIM Luce letto da tim.it: {val} €/kWh (valido fino al {valid_until or 'n/d'})")
+                return {
+                    "costoMateriaKwh": val,
+                    "validUntil": valid_until,
+                    "source": TIM_LUCE_URL,
+                }
+    except Exception as exc:
+        print(f"TIM Luce non leggibile da tim.it: {exc}")
+
+    # 2) Fallback: Wattene (dati ufficiali Portale Offerte ARERA)
+    try:
+        html = fetch_html(WATTENE_LUCE_URL)
+        text = strip_html(html)
+
+        m_price = re.search(
+            r"(?:Energia\s+rinnovabile|Componente\s+energia).{0,90}?(\d[.,]\d{2,6})\s*€\s*/?\s*kWh",
+            text,
+            flags=re.IGNORECASE,
+        )
+        if m_price:
+            val = round(float(m_price.group(1).replace(",", ".")), 6)
+            if 0.08 <= val <= 0.60:
+                valid_until = ""
+                m_valid = re.search(
+                    r"Attivabile\s+fino\s+al\s+(\d{1,2}\s+[a-zàèéìòù]+\s+202\d)",
+                    text,
+                    flags=re.IGNORECASE,
+                )
+                if m_valid:
+                    valid_until = m_valid.group(1)
+
+                print(f"TIM Luce letto da wattene.it: {val} €/kWh (valido fino al {valid_until or 'n/d'})")
+                return {
+                    "costoMateriaKwh": val,
+                    "validUntil": valid_until,
+                    "source": WATTENE_LUCE_URL,
+                }
+    except Exception as exc:
+        print(f"TIM Luce non leggibile da wattene.it: {exc}")
+
+    return None
+
+
 def main():
     if DATA_FILE.exists():
         data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
@@ -125,21 +196,47 @@ def main():
             "source": "Mercato PSV Italia",
             "unit": "EUR/Smc",
             "months": {},
+            "luce": {
+                "costoMateriaKwh": 0.199,
+                "validUntil": "17/12/2026",
+                "updatedAt": "",
+                "source": TIM_LUCE_URL,
+            },
         }
 
     months = data.get("months", {})
     today = datetime.now(timezone.utc)
+    today_str = today.strftime("%Y-%m-%d")
     current_ym = today.strftime("%Y-%m")
-    sources_ok = []
+    updated_any = False
 
-    # 1) Leggi i mesi ufficialmente chiusi da Powergas (6 decimali)
+    # --- A) AGGIORNAMENTO GAS PSV ---
+    # 1. Powergas: mesi ufficiali chiusi (PCS 38,52 MJ/Smc, 6 decimali)
     try:
-        html_closed = fetch_html(CLOSED_MONTHS_URL)
-        closed_entries = parse_psv_entries(html_closed)
-        print(f"[Powergas] Estratti {len(closed_entries)} mesi")
-        if closed_entries:
-            sources_ok.append(CLOSED_MONTHS_URL)
-            for ym, val in closed_entries.items():
+        pg_entries = parse_psv_entries(fetch_html(POWERGAS_URL))
+        if pg_entries:
+            for ym, val in pg_entries.items():
+                if ym >= current_ym:
+                    continue
+                existing = months.get(ym)
+                if existing and existing.get("status") == "definitivo":
+                    continue
+                year, m_num = ym.split("-")
+                months[ym] = {
+                    "label": f"{MONTH_LABELS[m_num]} {year}",
+                    "psv": val,
+                    "status": "definitivo",
+                }
+            updated_any = True
+            print(f"Powergas: letti {len(pg_entries)} mesi storici.")
+    except Exception as exc:
+        print(f"Powergas non raggiungibile: {exc}")
+
+    # 2. Luce-Gas.it: mese in corso (provvisorio) e nuovi mesi non ancora su Powergas
+    try:
+        lg_entries = parse_psv_entries(fetch_html(LUCEGAS_URL))
+        if lg_entries:
+            for ym, val in lg_entries.items():
                 existing = months.get(ym)
                 if existing and existing.get("status") == "definitivo":
                     continue
@@ -151,46 +248,35 @@ def main():
                 months[ym] = {
                     "label": label,
                     "psv": val,
-                    "status": "provvisorio" if is_provvisorio else "definitivo",
+                    "status": "provvisorio",
                 }
+            updated_any = True
+            print(f"Luce-Gas.it: letti {len(lg_entries)} mesi (incluso mese corrente).")
     except Exception as exc:
-        print(f"[Powergas] Errore: {exc}")
-
-    # 2) Leggi SEMPRE anche Luce-Gas.it per aggiornare il mese in corso (provvisorio)
-    try:
-        html_live = fetch_html(LIVE_MONTH_URL)
-        live_entries = parse_psv_entries(html_live)
-        print(f"[Luce-Gas.it] Estratti {len(live_entries)} mesi")
-        if live_entries:
-            sources_ok.append(LIVE_MONTH_URL)
-            for ym, val in live_entries.items():
-                existing = months.get(ym)
-                # Non sovrascrive mai i mesi già consolidati come definitivi
-                if existing and existing.get("status") == "definitivo":
-                    continue
-                # Aggiorna il mese in corso (o eventuali mesi non ancora chiusi su Powergas)
-                if ym >= current_ym or not existing:
-                    year, m_num = ym.split("-")
-                    months[ym] = {
-                        "label": f"{MONTH_LABELS[m_num]} {year} (provvisorio)",
-                        "psv": val,
-                        "status": "provvisorio",
-                    }
-    except Exception as exc:
-        print(f"[Luce-Gas.it] Errore: {exc}")
+        print(f"Luce-Gas.it non raggiungibile: {exc}")
 
     data["months"] = dict(sorted(months.items()))
 
-    if sources_ok:
-        data["source"] = " + ".join(sources_ok)
-        data["updatedAt"] = today.strftime("%Y-%m-%d")
+    # --- B) AGGIORNAMENTO PREZZO FISSO TIM LUCE ---
+    luce_info = fetch_tim_luce_price()
+    if luce_info:
+        data["luce"] = {
+            "costoMateriaKwh": luce_info["costoMateriaKwh"],
+            "validUntil": luce_info["validUntil"],
+            "updatedAt": today_str,
+            "source": luce_info["source"],
+        }
+        updated_any = True
+
+    if updated_any:
+        data["updatedAt"] = today_str
         DATA_FILE.write_text(
             json.dumps(data, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
-        print(f"psv-data.json salvato con updatedAt={data['updatedAt']}")
+        print("psv-data.json aggiornato correttamente (Gas + TIM Luce).")
     else:
-        print("Nessuna sorgente raggiungibile: psv-data.json lasciato invariato.")
+        print("Nessun dato estratto: psv-data.json lasciato invariato.")
 
 
 if __name__ == "__main__":
