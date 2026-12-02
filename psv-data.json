@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "source": "https://www.powergas.it/indici/psv/ + https://luce-gas.it/guida/mercato/andamento-prezzo/gas-metano",
   "unit": "EUR/Smc",
   "months": {
@@ -67,12 +67,17 @@
       "label": "Novembre 2026",
       "psv": 0.952,
       "status": "provvisorio"
+    },
+    "2026-12": {
+      "label": "Dicembre 2026 (provvisorio)",
+      "psv": 0.918,
+      "status": "provvisorio"
     }
   },
   "luce": {
     "costoMateriaKwh": 0.199,
     "validUntil": "17/12/2026",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-02",
     "source": "https://www.tim.it/luce-gas"
   }
 }
