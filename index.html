@@ -1152,7 +1152,336 @@
       .avg-cost-pill { background: #F8FAFC !important; border-color: var(--border) !important; }
       .meta-chip { background: #F1F5F9 !important; color: var(--text) !important; border-color: var(--border) !important; }
       .breakdown-panel { display: block !important; }
+      .modal-backdrop { display: none !important; }
+      .savings-summary-card { page-break-inside: avoid; border: 2px solid var(--emerald) !important; }
     }
+
+    /* ==================== CALCOLATORE RISPARMIO ANNUALE (PULSANTE, CARD E MODALE) ==================== */
+    .btn-savings-open {
+      background: linear-gradient(135deg, var(--emerald) 0%, #059669 100%);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(4, 120, 87, 0.22);
+    }
+    .btn-savings-open:hover {
+      background: linear-gradient(135deg, #065F46 0%, var(--emerald) 100%);
+      color: #FFFFFF;
+    }
+
+    /* Riepilogo risparmio annuale in pagina e nella stampa PDF */
+    .savings-summary-card {
+      border: 2px solid var(--emerald-border);
+      background: linear-gradient(180deg, #F0FDF4 0%, #FFFFFF 36%);
+    }
+
+    .savings-summary-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .savings-summary-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .savings-summary-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .savings-summary-rows {
+      border-top: 1px solid var(--border);
+    }
+
+    .savings-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 0.9rem;
+    }
+    .savings-row:last-child { border-bottom: none; }
+
+    .savings-row.total-row {
+      margin: 10px -10px 0;
+      padding: 14px 12px;
+      border-radius: var(--radius-md);
+      background: var(--emerald-bg);
+      border: 1.5px solid var(--emerald-border);
+      color: #065F46;
+      font-size: 1.02rem;
+    }
+    .savings-row.total-row.is-negative {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .savings-val-pos {
+      font-weight: 800;
+      color: var(--emerald);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .savings-val-neg {
+      font-weight: 800;
+      color: #B45309;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .savings-row.total-row .savings-val-pos {
+      font-size: 1.35rem;
+    }
+    .savings-row.total-row .savings-val-neg {
+      font-size: 1.25rem;
+    }
+
+    /* Finestra Modale Risparmio Annuale */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.34);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+      color: #FFFFFF;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .modal-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.8rem;
+      color: #BFDBFE;
+    }
+
+    .modal-close-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .savings-section {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+    }
+
+    .savings-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .savings-section-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .savings-ref-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .savings-warn {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .savings-input-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 520px) {
+      .savings-input-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .savings-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .savings-input {
+      width: 100%;
+      padding: 10px 58px 10px 12px;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      background: #FFFFFF;
+      border: 1.8px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      outline: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .savings-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 51, 141, 0.12);
+    }
+
+    .savings-input-unit {
+      position: absolute;
+      right: 11px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .savings-mini-result {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+    .savings-mini-result.is-negative {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .savings-total-modal-box {
+      background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+      border: 2px solid var(--emerald-border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+    }
+    .savings-total-modal-box.is-negative {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-modal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary-modal:hover { background: var(--blue-dark); }
   </style>
 </head>
 <body>
@@ -1703,8 +2032,34 @@
       </div>
     </section>
 
+    <!-- ==================== 6. RIEPILOGO RISPARMIO ANNUALE CLIENTE (VISIBILE SE CALCOLATO E IN STAMPA PDF) ==================== -->
+    <section id="annualSavingsCard" class="card savings-summary-card hidden" aria-live="polite">
+      <div class="card-body">
+        <div class="savings-summary-header">
+          <div class="savings-summary-title-wrap">
+            <div class="savings-summary-icon" aria-hidden="true">📊</div>
+            <div>
+              <h2 class="promo-title" style="color: #065F46;">Stima Risparmio Annuale Cliente</h2>
+              <p class="promo-subtitle">Confronto annualizzato tra attuale fornitore e TIM Energia + sconti linea fissa</p>
+            </div>
+          </div>
+          <button type="button" class="btn-secondary no-print" style="min-height: 36px; padding: 6px 12px; font-size: 0.8rem;" onclick="openSavingsModal()">
+            ✏️ Modifica
+          </button>
+        </div>
+
+        <div id="annualSavingsSummaryRows" class="savings-summary-rows">
+          <!-- Popolato dinamicamente da JS -->
+        </div>
+      </div>
+    </section>
+
     <!-- Azioni rapide -->
     <div class="footer-actions">
+      <button type="button" class="btn-secondary btn-savings-open" onclick="openSavingsModal()">
+        <span>📊</span>
+        <span>Calcola risparmio annuale</span>
+      </button>
       <button type="button" class="btn-secondary" onclick="window.print()">
         <span>🖨️</span>
         <span>Stampa / Salva PDF</span>
@@ -1719,6 +2074,117 @@
       PinTel Gruppo &bull; Simulatore interno a uso preventivo per offerte TIM Energia. Le cifre sono stime calcolate secondo le tariffe configurate e le aliquote fiscali vigenti.
     </p>
   </main>
+
+  <!-- ==================== MODALE CALCOLO RISPARMIO ANNUALE ==================== -->
+  <div id="savingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="savingsModalTitle" onclick="onSavingsBackdropClick(event)">
+    <div class="modal-dialog" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h2 id="savingsModalTitle" class="modal-title">📊 Calcolo risparmio annuale cliente</h2>
+          <p class="modal-subtitle">Inserisci la bolletta pagata dal cliente con l'attuale fornitore e il consumo annuo</p>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeSavingsModal()" aria-label="Chiudi finestra">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- SEZIONE LUCE -->
+        <div class="savings-section">
+          <div class="savings-section-head">
+            <h3 class="savings-section-title">⚡ Energia Elettrica (Luce)</h3>
+            <span id="modalLuceRefPill" class="savings-ref-pill">Nessun consumo inserito</span>
+          </div>
+
+          <div id="modalLuceWarn" class="savings-warn hidden">
+            Inserisci prima i kWh (e i parametri bolletta) nel tab <strong>Energia Elettrica</strong> per calcolare il risparmio Luce.
+          </div>
+
+          <div id="modalLuceInputs" class="savings-input-grid">
+            <div class="savings-field">
+              <label for="inputSavingsLuceBolletta">Totale bolletta cliente (stesso periodo)</label>
+              <div class="input-wrap">
+                <input id="inputSavingsLuceBolletta" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Es. 95,00" class="savings-input" />
+                <span class="savings-input-unit">€</span>
+              </div>
+            </div>
+            <div class="savings-field">
+              <label for="inputSavingsLuceAnnuo">Consumo annuo cliente (da bolletta)</label>
+              <div class="input-wrap">
+                <input id="inputSavingsLuceAnnuo" type="number" inputmode="decimal" min="0" step="1" placeholder="Es. 2700" class="savings-input" />
+                <span class="savings-input-unit">kWh/anno</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="modalLuceResult" class="savings-mini-result hidden"></div>
+        </div>
+
+        <!-- SEZIONE GAS -->
+        <div class="savings-section">
+          <div class="savings-section-head">
+            <h3 class="savings-section-title">🔥 Gas Naturale (TIM Energia)</h3>
+            <span id="modalGasRefPill" class="savings-ref-pill">Nessun consumo inserito</span>
+          </div>
+
+          <div id="modalGasWarn" class="savings-warn hidden">
+            Inserisci prima gli Smc (e il mese/bimestre) nel tab <strong>Gas Naturale</strong> per calcolare il risparmio Gas.
+          </div>
+
+          <div id="modalGasInputs" class="savings-input-grid">
+            <div class="savings-field">
+              <label for="inputSavingsGasBolletta">Totale bolletta cliente (stesso periodo)</label>
+              <div class="input-wrap">
+                <input id="inputSavingsGasBolletta" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Es. 240,00" class="savings-input" />
+                <span class="savings-input-unit">€</span>
+              </div>
+            </div>
+            <div class="savings-field">
+              <label for="inputSavingsGasAnnuo">Consumo annuo cliente (da bolletta)</label>
+              <div class="input-wrap">
+                <input id="inputSavingsGasAnnuo" type="number" inputmode="decimal" min="0" step="1" placeholder="Es. 1100" class="savings-input" />
+                <span class="savings-input-unit">Smc/anno</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="modalGasResult" class="savings-mini-result hidden"></div>
+        </div>
+
+        <!-- SEZIONE SCONTO LINEA FISSA TIM -->
+        <div class="savings-section">
+          <div class="savings-section-head">
+            <h3 class="savings-section-title">🎁 Sconto su Linea Fissa TIM</h3>
+            <span id="modalPromoBadge" class="savings-ref-pill">0,00 €/anno</span>
+          </div>
+          <select id="selectModalPromoFissa" class="select-control" onchange="setPromoFissa(this.value)">
+            <option value="none">Nessuno sconto linea fissa (0 €)</option>
+            <option value="2x12">2 €/mese × 12 mesi — Solo Luce o Gas (+24,00 €/anno)</option>
+            <option value="4x12">4 €/mese × 12 mesi — Luce + Gas (+48,00 €/anno)</option>
+            <option value="5forever">5 €/mese PER SEMPRE — Solo Luce o Gas (+60,00 €/anno)</option>
+            <option value="7forever">7 €/mese PER SEMPRE — Luce + Gas (+84,00 €/anno)</option>
+          </select>
+        </div>
+
+        <!-- TOTALE RISPARMIO ANNUALE COMPLESSIVO -->
+        <div id="modalSavingsTotalBox" class="savings-total-modal-box">
+          <!-- Popolato dinamicamente da JS -->
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary btn-danger-outline" style="min-height: 40px; padding: 8px 13px; font-size: 0.82rem;" onclick="resetSavingsModal()">
+          ↺ Azzera confronto
+        </button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn-secondary" style="min-height: 40px; padding: 8px 14px; font-size: 0.84rem;" onclick="printWithSavings()">
+            🖨️ Stampa / PDF
+          </button>
+          <button type="button" class="btn-primary-modal" onclick="closeSavingsModal()">
+            ✓ Applica e chiudi
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== LOGICA APPLICATIVA (JS VANILLA) ==================== -->
   <script>
@@ -1877,6 +2343,12 @@
         mensilita: 1,
         zona: 'centro-nord',   // 'centro-nord' | 'sud'
         fasciaIva: 'fino480'   // 'fino480' | 'oltre480'
+      },
+      savings: {
+        luceBollettaCliente: 0,
+        luceConsumoAnnuo: 0,
+        gasBollettaCliente: 0,
+        gasConsumoAnnuo: 0
       }
     };
 
@@ -2408,10 +2880,315 @@
 
         // Aggiorna sezione fissa sconti linea fissa TIM
         renderPromoFissa();
+
+        // Aggiorna calcolatore e riepilogo risparmio annuale
+        renderAnnualSavings();
       } catch (err) {
         console.error('Errore calcolo:', err);
         showError('Impossibile completare il calcolo. Controlla i valori inseriti.');
       }
+    }
+
+    /**
+     * =========================================================================
+     * CALCOLO RISPARMIO ANNUALE CLIENTE (LUCE + GAS + SCONTO LINEA FISSA TIM)
+     * Proporzione: (Bolletta Cliente - Bolletta TIM) / Consumo Bolletta × Consumo Annuo
+     * =========================================================================
+     */
+    function calculateAnnualSavings() {
+      const luceRes = calculateLuce();
+      const gasRes = calculateGas();
+      const s = state.savings;
+
+      // 1. Risparmio annuale Luce
+      const hasLuceRef = state.luce.kwh > 0;
+      const luceActive = hasLuceRef && s.luceBollettaCliente > 0 && s.luceConsumoAnnuo > 0;
+      const luceDiffBolletta = luceActive ? (s.luceBollettaCliente - luceRes.totale) : 0;
+      const luceDiffUnit = luceActive ? (luceDiffBolletta / state.luce.kwh) : 0;
+      const luceRisparmioAnnuo = luceActive ? (luceDiffUnit * s.luceConsumoAnnuo) : 0;
+
+      // 2. Risparmio annuale Gas (prospettiva basata sul PSV del periodo di riferimento)
+      const hasGasRef = state.gas.smc > 0;
+      const gasActive = hasGasRef && s.gasBollettaCliente > 0 && s.gasConsumoAnnuo > 0;
+      const gasDiffBolletta = gasActive ? (s.gasBollettaCliente - gasRes.totale) : 0;
+      const gasDiffUnit = gasActive ? (gasDiffBolletta / state.gas.smc) : 0;
+      const gasRisparmioAnnuo = gasActive ? (gasDiffUnit * s.gasConsumoAnnuo) : 0;
+
+      // 3. Sconto annuo Linea Fissa TIM
+      const promoOpt = PROMO_FISSA_OPTIONS[state.promoFissaKey] || PROMO_FISSA_OPTIONS.none;
+      const scontoFissoAnnuo = promoOpt.annuo || 0;
+
+      const hasAnyEnergy = luceActive || gasActive;
+      const totaleAnnuo = luceRisparmioAnnuo + gasRisparmioAnnuo + scontoFissoAnnuo;
+
+      return {
+        luce: {
+          hasRef: hasLuceRef,
+          active: luceActive,
+          nostroTotale: luceRes.totale,
+          bollettaCliente: s.luceBollettaCliente,
+          consumoBolletta: state.luce.kwh,
+          mensilita: state.luce.mensilita,
+          consumoAnnuo: s.luceConsumoAnnuo,
+          diffBolletta: luceDiffBolletta,
+          diffUnit: luceDiffUnit,
+          risparmioAnnuo: luceRisparmioAnnuo
+        },
+        gas: {
+          hasRef: hasGasRef,
+          active: gasActive,
+          nostroTotale: gasRes.totale,
+          bollettaCliente: s.gasBollettaCliente,
+          consumoBolletta: state.gas.smc,
+          mensilita: state.gas.mensilita,
+          periodoLabel: getGasPeriodLabel(),
+          psv: state.gas.psv,
+          consumoAnnuo: s.gasConsumoAnnuo,
+          diffBolletta: gasDiffBolletta,
+          diffUnit: gasDiffUnit,
+          risparmioAnnuo: gasRisparmioAnnuo
+        },
+        promo: {
+          active: scontoFissoAnnuo > 0,
+          annuo: scontoFissoAnnuo,
+          forever: !!promoOpt.forever,
+          formula: promoOpt.formula || 'Nessuno sconto linea fissa'
+        },
+        hasAnyEnergy,
+        totaleAnnuo
+      };
+    }
+
+    function formatSignedEur(val) {
+      if (Math.abs(val) < 0.005) return fmtEur.format(0);
+      return (val > 0 ? '+' : '−') + fmtEur.format(Math.abs(val));
+    }
+
+    function renderAnnualSavings() {
+      const data = calculateAnnualSavings();
+
+      // --- A) Aggiorna UI interna della Modale ---
+      const luceRefPill = document.getElementById('modalLuceRefPill');
+      const luceWarn = document.getElementById('modalLuceWarn');
+      const luceInputs = document.getElementById('modalLuceInputs');
+      const luceResBox = document.getElementById('modalLuceResult');
+
+      if (data.luce.hasRef) {
+        luceRefPill.textContent = `${fmtNum.format(data.luce.consumoBolletta)} kWh (${data.luce.mensilita} ${data.luce.mensilita === 1 ? 'mese' : 'mesi'}) → TIM: ${fmtEur.format(data.luce.nostroTotale)}`;
+        luceWarn.classList.add('hidden');
+        luceInputs.classList.remove('hidden');
+      } else {
+        luceRefPill.textContent = 'Consumo Luce non inserito';
+        luceWarn.classList.remove('hidden');
+        luceInputs.classList.add('hidden');
+      }
+
+      if (data.luce.active) {
+        const isNeg = data.luce.risparmioAnnuo < 0;
+        luceResBox.classList.remove('hidden');
+        luceResBox.classList.toggle('is-negative', isNeg);
+        luceResBox.innerHTML = `
+          <div>
+            <strong>${isNeg ? 'Differenza annua stimata Luce' : 'Risparmio annuo stimato Luce'}</strong>
+            <span class="b-detail" style="margin-top: 2px;">
+              Bolletta rif.: ${formatSignedEur(data.luce.diffBolletta)} (${fmtUnit4.format(Math.abs(data.luce.diffUnit))} €/kWh) × ${fmtNum.format(data.luce.consumoAnnuo)} kWh/anno
+            </span>
+          </div>
+          <div class="${isNeg ? 'savings-val-neg' : 'savings-val-pos'}" style="font-size: 1.08rem;">
+            ${formatSignedEur(data.luce.risparmioAnnuo)}/anno
+          </div>
+        `;
+      } else {
+        luceResBox.classList.add('hidden');
+      }
+
+      const gasRefPill = document.getElementById('modalGasRefPill');
+      const gasWarn = document.getElementById('modalGasWarn');
+      const gasInputs = document.getElementById('modalGasInputs');
+      const gasResBox = document.getElementById('modalGasResult');
+
+      if (data.gas.hasRef) {
+        gasRefPill.textContent = `${fmtNum.format(data.gas.consumoBolletta)} Smc (${data.gas.mensilita} ${data.gas.mensilita === 1 ? 'mese' : 'mesi'}) → TIM: ${fmtEur.format(data.gas.nostroTotale)}`;
+        gasWarn.classList.add('hidden');
+        gasInputs.classList.remove('hidden');
+      } else {
+        gasRefPill.textContent = 'Consumo Gas non inserito';
+        gasWarn.classList.remove('hidden');
+        gasInputs.classList.add('hidden');
+      }
+
+      if (data.gas.active) {
+        const isNeg = data.gas.risparmioAnnuo < 0;
+        gasResBox.classList.remove('hidden');
+        gasResBox.classList.toggle('is-negative', isNeg);
+        gasResBox.innerHTML = `
+          <div>
+            <strong>${isNeg ? 'Differenza annua prospettica Gas' : 'Risparmio annuo prospettico Gas'}</strong>
+            <span class="b-detail" style="margin-top: 2px;">
+              Bolletta rif. (${data.gas.periodoLabel}): ${formatSignedEur(data.gas.diffBolletta)} (${fmtUnit4.format(Math.abs(data.gas.diffUnit))} €/Smc) × ${fmtNum.format(data.gas.consumoAnnuo)} Smc/anno
+            </span>
+          </div>
+          <div class="${isNeg ? 'savings-val-neg' : 'savings-val-pos'}" style="font-size: 1.08rem;">
+            ${formatSignedEur(data.gas.risparmioAnnuo)}/anno
+          </div>
+        `;
+      } else {
+        gasResBox.classList.add('hidden');
+      }
+
+      // Sincronizza promo linea fissa nella modale
+      const selPromo = document.getElementById('selectModalPromoFissa');
+      if (selPromo) selPromo.value = state.promoFissaKey;
+      const modalPromoBadge = document.getElementById('modalPromoBadge');
+      if (modalPromoBadge) {
+        modalPromoBadge.textContent = data.promo.active
+          ? `+${fmtEur.format(data.promo.annuo)}/anno${data.promo.forever ? ' · PER SEMPRE' : ''}`
+          : '0,00 €/anno';
+      }
+
+      // Box Totale nella Modale
+      const totalBox = document.getElementById('modalSavingsTotalBox');
+      const totalNeg = data.hasAnyEnergy && data.totaleAnnuo < 0;
+      totalBox.classList.toggle('is-negative', totalNeg);
+
+      if (!data.hasAnyEnergy) {
+        totalBox.innerHTML = `
+          <div style="font-size: 0.85rem; color: #065F46; font-weight: 600;">
+            Inserisci il totale della bolletta del cliente e il consumo annuo nella sezione <strong>Luce</strong> e/o <strong>Gas</strong> per calcolare il risparmio annuale complessivo${data.promo.active ? ` (più ${fmtEur.format(data.promo.annuo)}/anno di sconto linea fissa TIM già selezionato)` : ''}.
+          </div>
+        `;
+      } else {
+        const parts = [];
+        if (data.luce.active) parts.push(`Luce: ${formatSignedEur(data.luce.risparmioAnnuo)}`);
+        if (data.gas.active) parts.push(`Gas: ${formatSignedEur(data.gas.risparmioAnnuo)}`);
+        if (data.promo.active) parts.push(`Linea Fissa TIM: +${fmtEur.format(data.promo.annuo)}`);
+
+        totalBox.innerHTML = `
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+            <div>
+              <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: ${totalNeg ? '#78350F' : '#065F46'};">
+                ${totalNeg ? 'Differenza totale annua stimata' : 'Risparmio totale annuo stimato'}
+              </div>
+              <div style="font-size: 0.8rem; color: ${totalNeg ? '#92400E' : '#047857'}; margin-top: 3px; font-weight: 600;">
+                ${parts.join(' • ')}
+              </div>
+            </div>
+            <div class="${totalNeg ? 'savings-val-neg' : 'savings-val-pos'}" style="font-size: 1.55rem;">
+              ${formatSignedEur(data.totaleAnnuo)}/anno
+            </div>
+          </div>
+        `;
+      }
+
+      // --- B) Aggiorna Card Riepilogo in fondo pagina (anche per Stampa / PDF) ---
+      const summaryCard = document.getElementById('annualSavingsCard');
+      const summaryRows = document.getElementById('annualSavingsSummaryRows');
+
+      if (!data.hasAnyEnergy) {
+        summaryCard.classList.add('hidden');
+        return;
+      }
+
+      summaryCard.classList.remove('hidden');
+      let rowsHtml = '';
+
+      if (data.luce.active) {
+        const neg = data.luce.risparmioAnnuo < 0;
+        rowsHtml += `
+          <div class="savings-row">
+            <div class="b-label">
+              ⚡ Risparmio annuo Energia Elettrica (Luce)
+              <span class="b-detail">
+                Bolletta rif. ${fmtNum.format(data.luce.consumoBolletta)} kWh (${data.luce.mensilita} ${data.luce.mensilita === 1 ? 'mese' : 'mesi'}): cliente ${fmtEur.format(data.luce.bollettaCliente)} vs TIM ${fmtEur.format(data.luce.nostroTotale)} (${formatSignedEur(data.luce.diffBolletta)}) &bull; Proiezione su ${fmtNum.format(data.luce.consumoAnnuo)} kWh/anno
+              </span>
+            </div>
+            <div class="${neg ? 'savings-val-neg' : 'savings-val-pos'}">${formatSignedEur(data.luce.risparmioAnnuo)}/anno</div>
+          </div>
+        `;
+      }
+
+      if (data.gas.active) {
+        const neg = data.gas.risparmioAnnuo < 0;
+        rowsHtml += `
+          <div class="savings-row">
+            <div class="b-label">
+              🔥 Risparmio annuo Gas Naturale (prospettiva su PSV ${fmtUnit4.format(data.gas.psv)} €/Smc)
+              <span class="b-detail">
+                Bolletta rif. ${fmtNum.format(data.gas.consumoBolletta)} Smc (${data.gas.periodoLabel}): cliente ${fmtEur.format(data.gas.bollettaCliente)} vs TIM ${fmtEur.format(data.gas.nostroTotale)} (${formatSignedEur(data.gas.diffBolletta)}) &bull; Proiezione su ${fmtNum.format(data.gas.consumoAnnuo)} Smc/anno
+              </span>
+            </div>
+            <div class="${neg ? 'savings-val-neg' : 'savings-val-pos'}">${formatSignedEur(data.gas.risparmioAnnuo)}/anno</div>
+          </div>
+        `;
+      }
+
+      if (data.promo.active) {
+        rowsHtml += `
+          <div class="savings-row">
+            <div class="b-label">
+              🎁 Sconto annuo su Linea Fissa TIM ${data.promo.forever ? '<span class="promo-pill-forever" style="margin-left: 6px;">★ PER SEMPRE</span>' : ''}
+              <span class="b-detail">${data.promo.formula}</span>
+            </div>
+            <div class="savings-val-pos">+${fmtEur.format(data.promo.annuo)}/anno</div>
+          </div>
+        `;
+      }
+
+      const totLabel = totalNeg
+        ? 'DIFFERENZA TOTALE ANNUA STIMATA'
+        : 'RISPARMIO TOTALE ANNUO STIMATO';
+
+      rowsHtml += `
+        <div class="savings-row total-row ${totalNeg ? 'is-negative' : ''}">
+          <div class="b-label" style="font-weight: 800;">
+            ${totLabel}
+            <span class="b-detail" style="color: inherit; opacity: 0.85;">
+              ${data.luce.active && data.gas.active ? 'Luce + Gas' : (data.luce.active ? 'Solo Luce' : 'Solo Gas')}${data.promo.active ? ' + Sconto Linea Fissa TIM' : ''}
+            </span>
+          </div>
+          <div class="${totalNeg ? 'savings-val-neg' : 'savings-val-pos'}">${formatSignedEur(data.totaleAnnuo)}/anno</div>
+        </div>
+      `;
+
+      summaryRows.innerHTML = rowsHtml;
+    }
+
+    function openSavingsModal() {
+      renderAnnualSavings();
+      const modal = document.getElementById('savingsModal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSavingsModal() {
+      const modal = document.getElementById('savingsModal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function onSavingsBackdropClick(event) {
+      if (event.target && event.target.id === 'savingsModal') {
+        closeSavingsModal();
+      }
+    }
+
+    function resetSavingsModal() {
+      state.savings = {
+        luceBollettaCliente: 0,
+        luceConsumoAnnuo: 0,
+        gasBollettaCliente: 0,
+        gasConsumoAnnuo: 0
+      };
+      document.getElementById('inputSavingsLuceBolletta').value = '';
+      document.getElementById('inputSavingsLuceAnnuo').value = '';
+      document.getElementById('inputSavingsGasBolletta').value = '';
+      document.getElementById('inputSavingsGasAnnuo').value = '';
+      renderAnnualSavings();
+    }
+
+    function printWithSavings() {
+      closeSavingsModal();
+      setTimeout(() => window.print(), 80);
     }
 
     function updateUIControls() {
@@ -2732,11 +3509,21 @@
         zona: 'centro-nord',
         fasciaIva: 'fino480'
       };
+      state.savings = {
+        luceBollettaCliente: 0,
+        luceConsumoAnnuo: 0,
+        gasBollettaCliente: 0,
+        gasConsumoAnnuo: 0
+      };
       document.getElementById('inputKwh').value = '';
       document.getElementById('inputSmc').value = '';
       document.getElementById('selectGasMese').value = defMonth;
       document.getElementById('selectGasMese2').value = defMonth2;
       document.getElementById('inputGasPsv').value = state.gas.psv.toFixed(6);
+      document.getElementById('inputSavingsLuceBolletta').value = '';
+      document.getElementById('inputSavingsLuceAnnuo').value = '';
+      document.getElementById('inputSavingsGasBolletta').value = '';
+      document.getElementById('inputSavingsGasAnnuo').value = '';
       render();
     }
 
@@ -2761,6 +3548,29 @@
         const base = getComputedGasPsvBase();
         state.gas.psvCustom = Math.abs(val - base) > 0.000001;
         render();
+      });
+
+      // Listener input modale Risparmio Annuale
+      document.getElementById('inputSavingsLuceBolletta').addEventListener('input', (e) => {
+        state.savings.luceBollettaCliente = parseSafeFloat(e.target.value);
+        renderAnnualSavings();
+      });
+      document.getElementById('inputSavingsLuceAnnuo').addEventListener('input', (e) => {
+        state.savings.luceConsumoAnnuo = parseSafeFloat(e.target.value);
+        renderAnnualSavings();
+      });
+      document.getElementById('inputSavingsGasBolletta').addEventListener('input', (e) => {
+        state.savings.gasBollettaCliente = parseSafeFloat(e.target.value);
+        renderAnnualSavings();
+      });
+      document.getElementById('inputSavingsGasAnnuo').addEventListener('input', (e) => {
+        state.savings.gasConsumoAnnuo = parseSafeFloat(e.target.value);
+        renderAnnualSavings();
+      });
+
+      // Chiusura modale con tasto ESC
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeSavingsModal();
       });
 
       render();
